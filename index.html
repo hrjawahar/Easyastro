@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D1–D9 Insight Mapper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Structured Vedic Interpretation App</p>
+        <h1>D1–D9 Insight Mapper</h1>
+        <p class="subtext">Manual chart entry, structured domain insights, caution flags, save history, and downloadable report.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="saveSessionBtn" class="secondary">Save</button>
+        <button id="downloadReportBtn" class="primary">Download Report</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab active" data-tab="analysisTab">Analysis</button>
+      <button class="tab" data-tab="referenceTab">Reference</button>
+      <button class="tab" data-tab="historyTab">Saved Reports</button>
+      <button class="tab" data-tab="readmeTab">How to Use</button>
+    </nav>
+
+    <main>
+      <section id="analysisTab" class="tab-panel active">
+        <div class="grid-2 top-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>D1 (Rāśi) Entry</h2>
+                <p>Enter lagna, each house sign, and planets placed in each house.</p>
+              </div>
+              <div class="inline-field compact">
+                <label for="d1Lagna">Lagna</label>
+                <select id="d1Lagna"></select>
+              </div>
+            </div>
+            <div id="d1Grid" class="house-grid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>D9 (Navāṁśa) Entry</h2>
+                <p>Enter later-life and strength-shift placements used for refinement.</p>
+              </div>
+              <div class="inline-field compact">
+                <label for="d9Lagna">Lagna</label>
+                <select id="d9Lagna"></select>
+              </div>
+            </div>
+            <div id="d9Grid" class="house-grid"></div>
+          </section>
+        </div>
+
+        <section class="panel controls-panel">
+          <div class="grid-4 control-grid">
+            <div class="field">
+              <label for="nativeName">Report Name</label>
+              <input id="nativeName" type="text" placeholder="Example: Case Study 01" />
+            </div>
+            <div class="field">
+              <label for="focusArea">Primary Focus</label>
+              <select id="focusArea">
+                <option value="general">General Reading</option>
+                <option value="marriage">Marriage / Relationship</option>
+                <option value="career">Career / Earnings</option>
+                <option value="health">Health / Stability</option>
+                <option value="foreign">Foreign Travel / Settlement</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="notes">Analyst Notes</label>
+              <input id="notes" type="text" placeholder="Optional context or observation" />
+            </div>
+            <div class="field actions-field">
+              <label>&nbsp;</label>
+              <button id="generateBtn" class="primary full">Generate Structured Insights</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Structured Interpretation</h2>
+              <p>Report keeps the same overall flow while adding foreign potential and caution flags for afflicted/debilitated karaka triggers.</p>
+            </div>
+            <div class="legend">
+              <span class="badge badge-good">Supportive</span>
+              <span class="badge badge-neutral">Mixed</span>
+              <span class="badge badge-caution">Watchful</span>
+            </div>
+          </div>
+          <div id="reportSummary" class="summary-strip empty-state">Generate the report to see the domain summary, shift analysis, foreign possibility, and caution indicators.</div>
+          <div id="reportOutput" class="report-output"></div>
+        </section>
+      </section>
+
+      <section id="referenceTab" class="tab-panel">
+        <section class="panel">
+          <h2>Quick Reference</h2>
+          <p class="section-text">This page is kept intact as the knowledge anchor for interpretation. Use it to validate house meaning, karakas, signs, dignities, and aspect logic before trusting any report sentence.</p>
+
+          <div class="reference-block">
+            <h3>12 Houses — Core Meaning</h3>
+            <div id="housesReference" class="reference-table"></div>
+          </div>
+
+          <div class="reference-block">
+            <h3>Planet Characteristics</h3>
+            <div id="planetsReference" class="reference-table"></div>
+          </div>
+
+          <div class="reference-block">
+            <h3>Karaka Mapping Used in This App</h3>
+            <div id="karakaReference" class="reference-table"></div>
+          </div>
+
+          <div class="reference-block">
+            <h3>Foreign Travel / Settlement Logic Used</h3>
+            <div class="bullet-card">
+              <ul>
+                <li>Foreign tendency strengthens when 7th, 9th, 12th houses or their lords are active, supported, or interconnected.</li>
+                <li>Rahu influence, 12th house strength, and links between lagna / 10th / 12th may point to working or living away from birthplace.</li>
+                <li>9th and 12th support can indicate travel, pilgrimage, education, or relocation opportunities.</li>
+                <li>If signals are weak or afflicted without support from D9, chances are treated as limited or delayed rather than denied.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="reference-block">
+            <h3>Affliction / Debility Watch Rule</h3>
+            <div class="bullet-card">
+              <ul>
+                <li>If a key karaka is debilitated or heavily afflicted in a house strongly tied to its own domain, the app flags a watchful period in that planet’s mahadasha.</li>
+                <li>The app does not calculate actual time periods. It highlights only the planet and the domain to watch.</li>
+                <li>This is a preventive indicator, not a deterministic negative outcome.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="historyTab" class="tab-panel">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Saved Reports</h2>
+              <p>Saved in your browser only. Nothing leaves your device.</p>
+            </div>
+            <button id="clearHistoryBtn" class="ghost">Clear All</button>
+          </div>
+          <div id="historyBox" class="history-box empty-state">No saved reports yet.</div>
+        </section>
+      </section>
+
+      <section id="readmeTab" class="tab-panel">
+        <section class="panel prose-block" id="embeddedReadme"></section>
+      </section>
+    </main>
+  </div>
+
+  <template id="houseCardTemplate">
+    <div class="house-card">
+      <div class="house-card-top">
+        <strong class="house-title"></strong>
+      </div>
+      <label>Sign
+        <select class="sign-select"></select>
+      </label>
+      <label>Planets
+        <input class="planets-input" type="text" placeholder="Example: Moon, Venus" />
+      </label>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
